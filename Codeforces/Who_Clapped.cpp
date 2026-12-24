@@ -19,23 +19,23 @@ int main() {
             }
         }
         if (!possible) {
-            cout << -1 <<endl;
+            cout << -1 << endl;
             continue;
         }
         vector<ll> L(n + 1), R(n + 1);
+        unordered_map<ll, int> first, last;
         for (int i = 1; i <= n; i++) {
             L[i] = hq[i] + i;
             R[i] = hq[i] - i;
+            if (!first.count(L[i])) {
+                first[L[i]] = i;
+            }
+            last[R[i]] = i;
         }
         vector<pair<int, int>> v;
         for (int i = 1; i <= n; i++) {
-            int l = i, r = i;
-            while (l > 1 && L[l - 1] == L[i]) {
-                l--;
-            }
-            while (r < n && R[r + 1] == R[i]) {
-                r++;
-            }
+            int l = first[L[i]];
+            int r = last[R[i]];
             v.push_back({l, r});
         }
         sort(v.begin(), v.end());
